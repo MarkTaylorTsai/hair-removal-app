@@ -1,5 +1,41 @@
 /* Site-specific tweaks on top of the Bootswatch "United" theme. */
 
+/*
+ * The theme's orange (#E95420) is only 3.6:1 against white, below the WCAG AA
+ * 4.5:1 minimum for normal text. Buttons, links and orange text use a darker
+ * shade of the same orange (5.1:1); the brighter orange stays for decoration.
+ */
+:root {
+  --brand-strong: #c34113;
+  --brand-strong-hover: #9c340f;
+  --bs-link-color: var(--brand-strong);
+  --bs-link-color-rgb: 195, 65, 19;
+  --bs-link-hover-color: var(--brand-strong-hover);
+  --bs-link-hover-color-rgb: 156, 52, 15;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--brand-strong);
+  --bs-btn-border-color: var(--brand-strong);
+  --bs-btn-hover-bg: var(--brand-strong-hover);
+  --bs-btn-hover-border-color: var(--brand-strong-hover);
+  --bs-btn-active-bg: var(--brand-strong-hover);
+  --bs-btn-active-border-color: var(--brand-strong-hover);
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--brand-strong);
+  --bs-btn-border-color: var(--brand-strong);
+  --bs-btn-hover-bg: var(--brand-strong);
+  --bs-btn-hover-border-color: var(--brand-strong);
+  --bs-btn-active-bg: var(--brand-strong-hover);
+  --bs-btn-active-border-color: var(--brand-strong-hover);
+}
+
+.text-brand {
+  color: var(--brand-strong);
+}
+
 body {
   min-width: 320px;
 }
@@ -14,7 +50,7 @@ body {
 }
 
 .navbar .nav-link.active {
-  color: var(--bs-primary);
+  color: var(--brand-strong);
   font-weight: 600;
 }
 
@@ -33,6 +69,10 @@ body {
   max-width: 640px;
 }
 
+address {
+  font-style: normal;
+}
+
 .skip-link {
   position: absolute;
   top: 0.5rem;
@@ -41,4 +81,18 @@ body {
   padding: 0.5rem 1rem;
   background: #fff;
   border-radius: 0.25rem;
+}
+
+main:focus {
+  outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
