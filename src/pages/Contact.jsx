@@ -1,44 +1,42 @@
-import React from 'react';
-import { FaInstagram } from 'react-icons/fa';
-import { FaPhoneAlt } from 'react-icons/fa';
-import { FaLine } from 'react-icons/fa';
+import ContactLinks from '../components/ContactLinks'
+import { LOCATIONS } from '../data/site'
 
-const Contact = () => {
-    const instagramUrl =
-        'https://www.instagram.com/raeraewaxing?igsh=MXJ4Zjg5dmY2bDJmcg%3D%3D&utm_source=qr';
-    const phoneNumber = 'tel:0912345667';
-    const lineId = 'https://line.me/ti/p/~@545vfzij';
+const Contact = () => (
+  <div className="container py-5 text-center">
+    <h1 className="mb-3">聯絡與預約</h1>
+    <p className="mb-4">目前採預約制，歡迎透過 Instagram 私訊、LINE 或電話與我們聯繫。</p>
 
-    return (
-        <div style={{ textAlign: 'center', marginTop: '50px' }}>
-            <h1>Contact Us</h1>
-            <p>Reach out to us on:</p>
-            <div style={{ marginBottom: '20px' }}>
-                <a
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: '#E1306C', fontSize: '2rem', marginRight: '15px' }}
-                >
-                    <FaInstagram />
-                </a>
-                <a
-                    href={phoneNumber}
-                    style={{ color: '#000', fontSize: '2rem', marginRight: '15px' }}
-                >
-                    <FaPhoneAlt />
-                </a>
-                <a
-                    href={lineId}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ color: '#00C300', fontSize: '2rem' }}
-                >
-                    <FaLine />
-                </a>
+    <ContactLinks size="2rem" showText className="mb-5" />
+
+    <section aria-labelledby="location-heading" className="mx-auto contact-locations">
+      <h2 id="location-heading" className="h4 mb-3">
+        服務據點
+      </h2>
+      <div className="row g-3">
+        {LOCATIONS.map(({ city, detail }) => (
+          <div className="col-12 col-sm-6" key={city}>
+            <div className="card h-100">
+              <div className="card-body">
+                <h3 className="h5 card-title">{city}</h3>
+                <p className="card-text mb-0">{detail}</p>
+              </div>
             </div>
-        </div>
-    );
-};
+          </div>
+        ))}
+      </div>
+    </section>
 
-export default Contact;
+    <section aria-labelledby="notes-heading" className="mx-auto contact-locations mt-5 text-start">
+      <h2 id="notes-heading" className="h5">
+        預約時請告訴我們
+      </h2>
+      <ul>
+        <li>想除毛的部位</li>
+        <li>希望的日期、時段與據點（台中或斗六）</li>
+        <li>是否為第一次體驗（新客享 8 折）</li>
+      </ul>
+    </section>
+  </div>
+)
+
+export default Contact

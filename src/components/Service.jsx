@@ -1,38 +1,38 @@
-// src/components/Service.jsx
-import React from 'react';
-import serviceImg from '../assets/images/BoyMenu.jpg'; 
-import serviceImg2 from '../assets/images/GirlMenu.jpg'; 
+import { Link } from 'react-router-dom'
+import menuForMen from '../assets/images/BoyMenu.jpg'
+import menuForWomen from '../assets/images/GirlMenu.jpg'
 
+const MENUS = [
+  { src: menuForWomen, title: '女性除毛價目表' },
+  { src: menuForMen, title: '男性除毛價目表' },
+]
 
-const Service = () => {
-  return (
-    <div style={{ marginBottom: '20px', textAlign: 'center' }}>
-      <h2>服務價目表</h2>
-      <p style={{ marginTop: '30px' }}>女性除毛價目表</p>
-      <img 
-        src={serviceImg2} 
-        alt="Service" 
-        style={{ 
-          width: '100%', 
-          maxWidth: '600px', 
-          height: 'auto', 
-          borderRadius: '8px' 
-        }} 
-      />
-        <p style={{ marginTop: '40px' }}>男性除毛價目表</p>
-
-      <img 
-        src={serviceImg} 
-        alt="Service" 
-        style={{ 
-          width: '100%', 
-          maxWidth: '600px', 
-          height: 'auto', 
-          borderRadius: '8px' 
-        }} 
-      />
+// Price-list images as posted on social media. The same prices are also
+// on the Services page as text.
+const Service = () => (
+  <section className="mb-5" aria-labelledby="service-heading">
+    <h2 id="service-heading" className="mb-4">
+      服務價目表
+    </h2>
+    <div className="row g-4 justify-content-center">
+      {MENUS.map(({ src, title }) => (
+        <figure className="col-12 col-md-6 col-lg-5 mb-0" key={title}>
+          <figcaption className="mb-2 fw-semibold">{title}</figcaption>
+          <img
+            src={src}
+            alt={`${title}（文字版請見服務價目頁）`}
+            width="960"
+            height="1706"
+            loading="lazy"
+            className="img-fluid rounded shadow-sm"
+          />
+        </figure>
+      ))}
     </div>
-  );
-};
+    <Link to="/services" className="btn btn-outline-primary mt-4">
+      查看文字版價目表
+    </Link>
+  </section>
+)
 
-export default Service;
+export default Service
