@@ -22,3 +22,14 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Tests
+coverage
+
+# Environment files (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# TypeScript build info
+*.tsbuildinfo
